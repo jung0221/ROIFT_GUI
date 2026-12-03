@@ -1252,6 +1252,8 @@ void ManualSeedSelector::setupUi()
             m_labelFilterEdit->selectAll(); });
 
         m_maskLabelSection->setContentLayout(labelsLayout);
+        // A mask with dozens of labels needs a taller table than its natural height.
+        m_maskLabelSection->setResizable(true);
         toolSidebarLayout->addWidget(m_maskLabelSection);
         m_toolSections.push_back(m_maskLabelSection);
 
@@ -4359,8 +4361,11 @@ void ManualSeedSelector::saveUiState()
         settings.setValue("splitter/sidebar", m_sidebarSplitter->saveState());
     for (CollapsibleSection *sec : m_toolSections)
     {
-        if (sec)
-            settings.setValue(QString("section/%1/expanded").arg(sec->sectionName()), sec->isExpanded());
+        if (!sec)
+            continue;
+        settings.setValue(QString("section/%1/expanded").arg(sec->sectionName()), sec->isExpanded());
+        if (sec->isResizable())
+            settings.setValue(QString("section/%1/height").arg(sec->sectionName()), sec->bodyHeight());
     }
 }
 
@@ -4398,6 +4403,8 @@ void ManualSeedSelector::restoreUiState()
             sec->setExpanded(settings.value(key).toBool());
             anySectionRestored = true;
         }
+        if (sec->isResizable())
+            sec->setBodyHeight(settings.value(QString("section/%1/height").arg(sec->sectionName()), 0).toInt());
     }
 
     // Nothing persisted means a first run. Once a session has saved its own

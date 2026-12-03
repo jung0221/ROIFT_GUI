@@ -181,6 +181,9 @@
   loaded names: a box that shows or hides the label, a box that locks it, its colour and value,
   its name, and how many voxels of the edited mask hold it. A named label absent from the mask is listed greyed,
   without a count, so it can still be chosen.
+- The table grows with the card: drag the bar on the bottom edge of the `Labels` card down for
+  more rows, or up as far as the table's minimum of 160 pixels. Double-clicking the bar returns
+  the card to its natural height. The height is remembered for the next session.
 - `Names...` reads label names from an nnU-Net `dataset.json` (its `labels` object; background
   and region lists are left out) or from an ITK-SNAP label description file. The file is
   remembered and read again at the next start, if it still exists. The colours are still the

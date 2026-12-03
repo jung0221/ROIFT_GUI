@@ -63,6 +63,14 @@ inherit it.
 header. The chevron is drawn in code (two strokes, theme ink) so it can rotate
 with the disclosure state.
 
+A section whose body holds a list can be made resizable
+(`CollapsibleSection::setResizable`): a grip replaces the card's bottom padding,
+and dragging it fixes the body's height, the extra going to the expanding list.
+Only `Labels` is resizable. The other sections hold fixed-height controls, so a
+taller card would only spread them apart, and shrinking one below its content
+would need a scroll area inside the scrolling sidebar. The chosen height is
+stored as `section/<name>/height` beside the expansion state; `0` means natural.
+
 A first run opens Window/Level and Seeds and folds the rest
 (`ManualSeedSelector::expandDefaultSections`). Nothing is removed — every header
 is one click from open — and once a session saves its own expansion choices,
