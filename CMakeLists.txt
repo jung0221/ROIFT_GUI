@@ -315,6 +315,17 @@ if(BUILD_ROIFT_TESTS)
   # Needs a QApplication but no display.
   set_tests_properties(wheel_guard PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+  # The resize grip of a sidebar card: drag, minimum, double-click reset, fold.
+  add_executable(collapsible_section_test
+    ${CMAKE_CURRENT_SOURCE_DIR}/tests/collapsible_section_test.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/CollapsibleSection.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Theme.cpp
+  )
+  target_include_directories(collapsible_section_test PRIVATE src)
+  target_link_libraries(collapsible_section_test PRIVATE Qt6::Widgets)
+  add_test(NAME collapsible_section COMMAND collapsible_section_test)
+  set_tests_properties(collapsible_section PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
   # The window tests drive the whole application except its entry point, linking
   # the same roift_gui_objects as roift_gui.
 

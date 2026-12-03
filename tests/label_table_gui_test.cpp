@@ -2,6 +2,7 @@
 // voxel counts that follow edits and undo without a rescan, finding a label by name or
 // number, painting with a row's label, picking the label under a voxel, and the names
 // coming back in the next session.
+#include "CollapsibleSection.h"
 #include "ManualSeedSelector.h"
 #include "OrthogonalView.h"
 #include "Theme.h"
@@ -271,6 +272,17 @@ int main(int argc, char **argv)
     {
         ManualSeedSelector next("");
         check(next.labelTable().nameFor(2) == "Maxilla", "the names come back in the next session");
+        auto *labels = next.findChild<CollapsibleSection *>("labelsSection");
+        check(labels && labels->isResizable(), "the Labels card is resizable");
+        if (labels)
+            labels->setBodyHeight(480);
+        next.close();
+    }
+
+    {
+        ManualSeedSelector after("");
+        auto *labels = after.findChild<CollapsibleSection *>("labelsSection");
+        check(labels && labels->bodyHeight() == 480, "the Labels card height comes back in the next session");
     }
 
     std::printf("%d failure(s)\n", failures);

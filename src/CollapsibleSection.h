@@ -15,7 +15,7 @@ class QScrollArea;
 // frames, so the sidebar reads as a stack of cards instead of nested rectangles.
 // The section is named "<sectionName>Section"; the card, header and body carry
 // the shared object names "sectionCard", "sectionHeader" and "sectionBody" that
-// Theme::styleSheet() paints.
+// Theme::styleSheet() paints, and the resize grip is "sectionGrip".
 class CollapsibleSection : public QWidget
 {
     Q_OBJECT
@@ -30,17 +30,38 @@ public:
     void setExpanded(bool expanded);
     bool isExpanded() const;
 
+    // A resizable section shows a grip on its card's bottom edge. Dragging it
+    // sets the body's height; the extra goes to the content's expanding widget
+    // (a list or table), so only make a section resizable if it has one.
+    // Double-clicking the grip returns to the natural height.
+    void setResizable(bool resizable);
+    bool isResizable() const { return m_resizable; }
+
+    // 0 is the natural height, decided by the content layout. Any other value is
+    // raised to the content's minimum height.
+    void setBodyHeight(int height);
+    int bodyHeight() const { return m_bodyHeight; }
+
     QString sectionName() const { return m_sectionName; }
 
 signals:
     void toggledExpanded(bool expanded);
 
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
 private:
     void applyExpandedState();
+    void paintGrip();
 
     QString m_sectionName;
     QWidget *m_card = nullptr;
     QToolButton *m_headerButton = nullptr;
     QWidget *m_contentWidget = nullptr;
+    QWidget *m_grip = nullptr;
     bool m_expanded = true;
+    bool m_resizable = false;
+    int m_bodyHeight = 0;
+    int m_dragStartY = 0;
+    int m_dragStartHeight = -1; // -1: no drag in progress
 };
